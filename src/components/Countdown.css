@@ -1,0 +1,98 @@
+.cd {
+  display: grid;
+  gap: 0.6rem;
+}
+.cd__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.cd__live {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--red-hot);
+  animation: cd-blink 1.6s ease-in-out infinite;
+}
+@keyframes cd-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.cd__row {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(0.4rem, 1.2vw, 1rem);
+}
+.cd__unit {
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+}
+.cd__num {
+  display: flex;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 1.4rem + 2.6vw, 4rem);
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.cd__digit {
+  display: inline-block;
+  width: 0.64em;
+  text-align: center;
+}
+.cd__digit-in {
+  display: inline-block;
+  animation: cd-tick 0.35s var(--ease-out);
+}
+@keyframes cd-tick {
+  from {
+    opacity: 0.35;
+    transform: translateY(-12%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.cd__label {
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.cd__sep {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 1.3rem + 2.4vw, 3.6rem);
+  line-height: 1.05;
+  color: var(--red-hot);
+  animation: cd-blink 1s steps(2) infinite;
+}
+
+.cd__pending {
+  font-size: clamp(2rem, 1.2rem + 2.6vw, 3.6rem);
+  line-height: 0.95;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cd__digit-in,
+  .cd__sep,
+  .cd__live {
+    animation: none;
+  }
+}
+.cd__when {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--red-hot);
+}

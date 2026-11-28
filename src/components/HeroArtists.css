@@ -1,0 +1,123 @@
+.hart {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: center;
+  width: 100%;
+}
+.hart__stack {
+  position: relative;
+  width: min(100%, 340px);
+  aspect-ratio: 4 / 5;
+  max-height: 54vh;
+  perspective: 1200px;
+}
+.hart__card {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  background: var(--charcoal-2);
+  box-shadow: 0 40px 70px -30px rgb(0 0 0 / 0.85);
+  transition:
+    transform 0.9s var(--ease-out),
+    opacity 0.9s var(--ease-out),
+    filter 0.9s var(--ease-out);
+  will-change: transform;
+}
+.hart__card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+.hart__card--0 {
+  z-index: 4;
+  transform: none;
+}
+.hart__card--1 {
+  z-index: 3;
+  transform: translateX(14%) rotate(6deg) scale(0.92);
+  filter: brightness(0.55);
+}
+.hart__card--2 {
+  z-index: 2;
+  transform: translateX(-14%) rotate(-7deg) scale(0.86);
+  filter: brightness(0.4);
+}
+.hart__card--3 {
+  z-index: 1;
+  transform: translateY(4%) scale(0.8);
+  opacity: 0;
+}
+.hart__card--0:hover {
+  border-color: rgb(196 26 26 / 0.6);
+}
+.hart__fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgb(10 10 10 / 0.95) 0%, rgb(10 10 10 / 0.15) 45%, transparent 65%);
+}
+.hart__meta {
+  position: absolute;
+  left: 1.1rem;
+  right: 1.1rem;
+  bottom: 1rem;
+  display: grid;
+  gap: 0.2rem;
+}
+.hart__genre {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--red-hot);
+}
+.hart__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.4rem, 1.1rem + 0.8vw, 2rem);
+  line-height: 1.1;
+}
+.hart__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: min(100%, 340px);
+}
+.hart__dots {
+  display: flex;
+  gap: 5px;
+}
+.hart__dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.25);
+  transition: background 0.4s ease, width 0.4s ease;
+}
+.hart__dots i.is-on {
+  width: 18px;
+  border-radius: 6px;
+  background: var(--red-hot);
+}
+.hart__all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  transition: color 0.3s ease;
+}
+.hart__all:hover {
+  color: var(--text);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hart__card {
+    transition: none;
+  }
+}

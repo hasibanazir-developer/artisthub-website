@@ -1,0 +1,151 @@
+.tb__wa {
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+}
+
+.tb-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgb(0 0 0 / 0.72);
+  backdrop-filter: blur(8px);
+  animation: tb-fade 0.35s ease;
+}
+.tb-modal__card {
+  position: relative;
+  width: min(560px, 100%);
+  max-height: calc(100svh - 2rem);
+  overflow: auto;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background: var(--charcoal);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--red-hot);
+  animation: tb-rise 0.6s var(--ease-out);
+}
+.tb-modal__close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 40px;
+  height: 40px;
+}
+.tb-modal__close span {
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  top: 19px;
+  height: 1.5px;
+  background: var(--text);
+  transform: rotate(45deg);
+}
+.tb-modal__close span + span {
+  transform: rotate(-45deg);
+}
+.tb-modal__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.tb-modal__title {
+  margin: 0.75rem 0 1rem;
+  font-size: clamp(2.6rem, 2rem + 3vw, 4rem);
+}
+.tb-modal__text {
+  color: var(--text-2);
+  font-size: 0.9375rem;
+}
+.tb-modal__msg {
+  margin: 1.25rem 0 1.5rem;
+  padding: 1rem 1.1rem;
+  max-height: 220px;
+  overflow: auto;
+  background: var(--ink);
+  border-left: 2px solid var(--red);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--text-2);
+  white-space: pre-wrap;
+}
+.tb-modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+@keyframes tb-fade {
+  from { opacity: 0; }
+}
+@keyframes tb-rise {
+  from { opacity: 0; transform: translateY(40px); }
+}
+
+/* Floating WhatsApp booking button */
+.wa-float {
+  position: fixed;
+  right: clamp(1rem, 2.5vw, 2rem);
+  bottom: clamp(1rem, 2.5vw, 2rem);
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 56px;
+  padding: 0 1.25rem 0 1rem;
+  border-radius: 999px;
+  background: var(--red);
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 0 16px 40px -12px var(--red-glow);
+  transition: background 0.3s ease, transform 0.5s var(--ease-out), opacity 0.5s var(--ease-out);
+}
+.wa-float::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid var(--red-hot);
+  animation: wa-ring 2.4s var(--ease-out) infinite;
+  pointer-events: none;
+}
+.wa-float:hover {
+  background: var(--red-hot);
+}
+.wa-float .tb__wa {
+  width: 22px;
+  height: 22px;
+}
+.wa-float--hidden {
+  opacity: 0;
+  transform: translateY(20px) scale(0.9);
+  pointer-events: none;
+}
+@keyframes wa-ring {
+  0% { transform: scale(1); opacity: 0.9; }
+  100% { transform: scale(1.35, 1.6); opacity: 0; }
+}
+@media (max-width: 560px) {
+  .wa-float {
+    padding: 0;
+    width: 56px;
+    justify-content: center;
+  }
+  .wa-float__label {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wa-float::after {
+    animation: none;
+  }
+}

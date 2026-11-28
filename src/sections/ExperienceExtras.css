@@ -1,0 +1,113 @@
+/* ——— Moments ——— */
+.moments {
+  padding-block: var(--section-y);
+  background: var(--ink);
+}
+.moments__title {
+  margin: 1.25rem 0 clamp(3rem, 6vw, 5rem);
+  font-size: var(--fs-h2);
+}
+.moments__list {
+  display: grid;
+  gap: clamp(3.5rem, 8vw, 7rem);
+}
+.moment {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  align-items: center;
+}
+.moment--flip {
+  grid-template-columns: 0.75fr 1.25fr;
+}
+.moment--flip .moment__media {
+  order: 2;
+}
+.moment__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--charcoal);
+}
+.moment__media picture {
+  display: block;
+  height: 100%;
+}
+.moment__fill {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.4s var(--ease-out);
+}
+.moment:hover .moment__fill {
+  transform: scale(1.04);
+}
+.moment__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.moment__num {
+  padding: 0.2rem 0.45rem;
+  background: var(--red);
+  color: var(--text);
+  letter-spacing: 0.06em;
+}
+.moment__title {
+  margin-bottom: 1rem;
+  font-size: clamp(2rem, 1.3rem + 2.4vw, 3.6rem);
+}
+.moment__copy p {
+  max-width: 36ch;
+  color: var(--text-2);
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
+}
+
+/* ——— Night band ——— */
+.night {
+  position: relative;
+  min-height: clamp(420px, 64svh, 640px);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  isolation: isolate;
+}
+.night__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.night__media .moment__fill {
+  filter: saturate(0.75) brightness(0.55);
+}
+.night__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(0deg, var(--ink) 0%, rgb(10 10 10 / 0.4) 50%, rgb(10 10 10 / 0.2)),
+    radial-gradient(60% 60% at 20% 100%, rgb(160 18 18 / 0.35), transparent 70%);
+}
+.night__inner {
+  padding-block: clamp(4rem, 8vw, 6rem);
+}
+.night__title {
+  margin: 1.25rem 0 2rem;
+  font-size: clamp(2.8rem, 1.3rem + 5.4vw, 6.75rem);
+}
+
+@media (max-width: 860px) {
+  .moment,
+  .moment--flip {
+    grid-template-columns: 1fr;
+  }
+  .moment--flip .moment__media {
+    order: 0;
+  }
+}

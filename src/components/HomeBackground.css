@@ -1,0 +1,80 @@
+.home-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--ink);
+}
+.home-bg__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.4;
+  will-change: transform;
+}
+.home-bg__orb--1 {
+  width: 48vw;
+  height: 48vw;
+  top: -10%;
+  left: -12%;
+  background: var(--red);
+  animation: home-drift-1 28s ease-in-out infinite alternate;
+}
+.home-bg__orb--2 {
+  width: 40vw;
+  height: 40vw;
+  bottom: -14%;
+  right: -10%;
+  background: #5a0b0d;
+  opacity: 0.4;
+  animation: home-drift-2 34s ease-in-out infinite alternate;
+}
+.home-bg__orb--3 {
+  width: 30vw;
+  height: 30vw;
+  top: 40%;
+  left: 38%;
+  background: #26262e;
+  opacity: 0.5;
+  animation: home-drift-3 40s ease-in-out infinite alternate;
+}
+@keyframes home-drift-1 {
+  to { transform: translate(30vw, 35vh) scale(1.2); }
+}
+@keyframes home-drift-2 {
+  to { transform: translate(-35vw, -30vh) scale(1.15); }
+}
+@keyframes home-drift-3 {
+  to { transform: translate(-20vw, -25vh) scale(0.85); }
+}
+.home-bg__embers {
+  position: absolute;
+  inset: 0;
+}
+
+/* Home sections sit above the backdrop and let it show through */
+.home {
+  position: relative;
+  z-index: 1;
+}
+.home .hl,
+.home .hp--artists {
+  background: transparent;
+}
+.page-anim {
+  position: relative;
+  z-index: 1;
+}
+.page-anim .artists {
+  background: transparent;
+}
+.home .hp--xp {
+  background: rgb(20 20 22 / 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-bg__orb {
+    animation: none;
+  }
+}

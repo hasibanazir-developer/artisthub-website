@@ -1,0 +1,92 @@
+.pre {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  pointer-events: all;
+}
+.pre__panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background: var(--ink-deep);
+}
+.pre__panel--top {
+  top: 0;
+}
+.pre__panel--bottom {
+  bottom: 0;
+}
+.pre__seam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  background: var(--red-hot);
+  box-shadow: 0 0 24px var(--red-glow);
+  transform: scaleX(0);
+}
+.pre__center {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+}
+.pre__logo-mask {
+  overflow: hidden;
+}
+.pre__logo {
+  width: clamp(150px, 22vw, 260px);
+  height: auto;
+}
+.pre__meta {
+  display: grid;
+  grid-template-columns: auto minmax(120px, 18vw) auto;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.pre__count {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.pre__bar {
+  height: 1px;
+  background: var(--line);
+  overflow: hidden;
+}
+.pre__bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--red-hot);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+@media (max-width: 480px) {
+  .pre__meta {
+    grid-template-columns: auto 90px;
+  }
+  .pre__meta > span:last-child {
+    display: none;
+  }
+}
+
+/* "Powered by Junglehouse" sits under the logo, aligned to where "hub" ends */
+.pre__brand {
+  display: grid;
+  justify-items: end;
+  gap: 0.6rem;
+}
+.pre__powered {
+  font-size: 0.75rem;
+}

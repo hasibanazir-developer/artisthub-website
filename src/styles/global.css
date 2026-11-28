@@ -1,0 +1,427 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  color-scheme: dark;
+  scroll-padding-top: var(--nav-h);
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--red);
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--red-hot);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 200;
+  padding: 0.7rem 1rem;
+  background: var(--red);
+  color: var(--text);
+  font-weight: 600;
+  transform: translateY(-160%);
+  transition: transform 0.25s var(--ease-out);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ——— Shared type ——— */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-body);
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.eyebrow::before {
+  content: '';
+  width: 1.75rem;
+  height: 1px;
+  background: var(--red-hot);
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  text-transform: none;
+}
+
+/* Accent word inside a display heading: brand red (the 10%) */
+.accent {
+  color: var(--red-hot);
+}
+/* Outlined variant for big display words */
+.outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px currentColor;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ——— Buttons ——— */
+.btn {
+  --btn-bg: transparent;
+  --btn-fg: var(--text);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 52px;
+  padding: 0 1.6rem;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--btn-fg);
+  background: var(--btn-bg);
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    color 0.4s var(--ease-out),
+    border-color 0.4s var(--ease-out),
+    box-shadow 0.4s var(--ease-out);
+}
+.btn::before {
+  /* wipe layer */
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.55s var(--ease-out);
+}
+.btn:hover::before,
+.btn:focus-visible::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.btn__arrow {
+  width: 1.1em;
+  height: 1.1em;
+  transition: transform 0.45s var(--ease-out);
+}
+.btn:hover .btn__arrow,
+.btn:focus-visible .btn__arrow {
+  transform: translateX(4px);
+}
+
+.btn--red {
+  --btn-bg: var(--red);
+}
+.btn--red::before {
+  background: var(--red-hot);
+}
+.btn--red:hover,
+.btn--red:focus-visible {
+  box-shadow: 0 14px 40px -14px var(--red-glow);
+}
+
+.btn--ghost {
+  border: 1px solid rgb(255 255 255 / 0.35);
+  backdrop-filter: blur(6px);
+}
+.btn--ghost::before {
+  background: var(--text);
+}
+.btn--ghost:hover,
+.btn--ghost:focus-visible {
+  color: var(--ink);
+  border-color: var(--text);
+}
+
+/* Pages whose first section sits directly under the fixed nav */
+.page-top {
+  padding-top: var(--nav-h);
+}
+
+@keyframes drift {
+  to {
+    transform: translate(8vw, -6vh) scale(1.15);
+  }
+}
+
+/* ——— Reveal helpers (driven by GSAP; static when reduced motion) ——— */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ——— Modern card frame for every content image (site-wide) ——— */
+.about__media,
+.region__media,
+.moment__media,
+.xp__frame,
+.hp__xp-card,
+.loc__tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  background: var(--charcoal-2);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.06) inset,
+    0 30px 60px -28px rgb(0 0 0 / 0.85);
+  transition:
+    transform 0.6s var(--ease-out),
+    border-color 0.5s var(--ease-out),
+    box-shadow 0.6s var(--ease-out);
+}
+.about__media:hover,
+.region__media:hover,
+.moment__media:hover,
+.hp__xp-card:hover,
+.loc__tile:hover {
+  border-color: rgb(196 26 26 / 0.45);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.08) inset,
+    0 40px 70px -28px rgb(0 0 0 / 0.9),
+    0 0 0 1px rgb(196 26 26 / 0.15),
+    0 20px 60px -30px var(--red-glow);
+}
+.about__media img,
+.region__media img,
+.moment__media img,
+.moment__media video,
+.hp__xp-card img,
+.loc__tile img {
+  transition: transform 1.4s var(--ease-out), filter 0.8s ease;
+}
+.about__media:hover img,
+.region__media:hover img,
+.moment__media:hover img,
+.moment__media:hover video,
+.hp__xp-card:hover img,
+.loc__tile:hover img {
+  transform: scale(1.06);
+}
+/* the pinned storyboard frames lift only their glow, not position */
+.xp__frame:hover {
+  border-color: rgb(196 26 26 / 0.45);
+}
+@media (max-width: 640px) {
+  .about__media,
+  .region__media,
+  .moment__media,
+  .xp__frame,
+  .hp__xp-card,
+  .loc__tile {
+    border-radius: 16px;
+  }
+}
+@media (hover: none) {
+  .about__media:hover,
+  .region__media:hover,
+  .moment__media:hover,
+  .hp__xp-card:hover,
+  .loc__tile:hover {
+    transform: none;
+  }
+}
+
+
+/* ——— Site-wide animated backdrop: let it show through page sections ——— */
+main#main {
+  position: relative;
+  z-index: 1;
+}
+.about,
+.hl,
+.moments,
+.loc,
+.tix,
+.ct,
+.cr,
+.tl,
+.hp,
+.wwd,
+.artists,
+.state,
+.phero--plain {
+  background-color: transparent;
+  background-image: none;
+}
+.vision,
+.region,
+.xp,
+.hp--xp,
+.tix--steps,
+.aprof__section--alt {
+  background: rgb(20 20 22 / 0.55);
+}
+
+
+/* ——— Cursor spotlight: soft light that follows the mouse over cards ——— */
+.wwd__card,
+.acard,
+.ct__card,
+.tix__event {
+  --mx: 50%;
+  --my: 50%;
+}
+.wwd__card::after,
+.acard::after,
+.ct__card::after,
+.tix__event::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(420px circle at var(--mx) var(--my), rgb(255 255 255 / 0.13), rgb(196 26 26 / 0.08) 35%, transparent 60%);
+  transition: opacity 0.4s ease;
+}
+.wwd__card:hover::after,
+.acard:hover::after,
+.ct__card:hover::after,
+.tix__event:hover::after {
+  opacity: 1;
+}
+.ct__card,
+.tix__event {
+  position: relative;
+  overflow: hidden;
+}
+
+/* ——— Site-wide cursor spotlight ——— */
+.cursor-glow {
+  --gx: 50vw;
+  --gy: 50vh;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(520px circle at var(--gx) var(--gy), rgb(255 255 255 / 0.06), transparent 55%),
+    radial-gradient(260px circle at var(--gx) var(--gy), rgb(196 26 26 / 0.12), transparent 70%);
+  transition: opacity 0.5s ease;
+}
+.cursor-glow.is-on {
+  opacity: 1;
+}
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-glow {
+    display: none;
+  }
+}
+
+
+/* Highlights → Featured Artists: no double gap */
+section.hl {
+  padding-bottom: clamp(0.5rem, 1.5vw, 1.25rem);
+}
+section.hl .hl__row:last-child::after {
+  display: none;
+}
+section.hl + section.hp--artists {
+  padding-top: clamp(1.5rem, 3vw, 2.75rem);
+}
+
+/* Typewriter caret for typed headings */
+.type-caret {
+  display: inline-block;
+  width: 0.08em;
+  height: 0.9em;
+  margin-left: 0.04em;
+  vertical-align: -0.08em;
+  background: var(--red-hot);
+  animation: caret-blink 0.8s steps(1) infinite;
+}
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}

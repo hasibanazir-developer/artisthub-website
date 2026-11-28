@@ -1,0 +1,372 @@
+.hp {
+  position: relative;
+  padding-block: var(--section-y);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--ink);
+}
+.hp--xp {
+  background: var(--charcoal);
+}
+.hp__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+.hp__title {
+  margin-top: 1.25rem;
+  font-size: var(--fs-h2);
+}
+.hp__intro {
+  max-width: 54ch;
+  margin-top: 1.25rem;
+  color: var(--text-2);
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem);
+}
+
+.more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.4rem;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: background 0.35s ease, border-color 0.35s ease;
+}
+.more-link:hover {
+  background: var(--red);
+  border-color: var(--red);
+}
+.more-link:hover .btn__arrow {
+  transform: translateX(4px);
+}
+
+/* Featured artists */
+.hp__filters {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
+  padding: 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgb(20 20 22 / 0.6);
+}
+.hp__artist-in {
+  animation: hp-card-in 0.7s var(--ease-out) both;
+}
+@keyframes hp-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+}
+@media (max-width: 640px) {
+  .hp__filters {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    border-radius: 18px;
+    scrollbar-width: none;
+  }
+  .hp__filters .chip {
+    flex: none;
+  }
+}
+.hp__artists {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.6vw, 1.5rem);
+}
+
+/* Experience strip */
+.hp__xp {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr;
+  gap: clamp(0.75rem, 1.4vw, 1.25rem);
+}
+.hp__xp-card {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--ink);
+}
+.hp__xp-card:nth-child(2) {
+  aspect-ratio: auto;
+}
+.hp__fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease-out);
+}
+.hp__xp-card:hover .hp__fill {
+  transform: scale(1.06);
+}
+.hp__xp-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgb(10 10 10 / 0.85), transparent 55%);
+}
+.hp__xp-copy {
+  position: absolute;
+  left: 1.25rem;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 1;
+  display: grid;
+  gap: 0.3rem;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+}
+.hp__xp-title {
+  font-size: clamp(2rem, 1.4rem + 2vw, 3.2rem);
+  color: var(--text);
+}
+
+/* Location */
+.hp--loc {
+  min-height: clamp(460px, 72svh, 720px);
+  display: flex;
+  align-items: flex-end;
+}
+.hp__loc-media {
+  position: absolute;
+  inset: -12% 0;
+  z-index: -2;
+}
+.hp__loc-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.85) brightness(0.72);
+}
+.hp__loc-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, var(--ink) 0%, rgb(10 10 10 / 0.45) 45%, rgb(10 10 10 / 0.2));
+}
+.hp__loc-inner {
+  position: relative;
+}
+.hp__loc-title {
+  margin-top: 1rem;
+  font-size: var(--fs-h2);
+}
+.hp__loc-big {
+  position: absolute;
+  right: var(--gutter);
+  bottom: -0.12em;
+  z-index: -1;
+  font-size: clamp(6rem, 3rem + 16vw, 18rem);
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.28);
+  pointer-events: none;
+}
+.hp__loc-text {
+  max-width: 40ch;
+  margin: 1.25rem 0 2rem;
+  color: var(--text-2);
+  font-size: clamp(1rem, 0.92rem + 0.35vw, 1.2rem);
+}
+
+/* Tickets CTA */
+.hp--cta {
+  min-height: clamp(440px, 64svh, 640px);
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.hp__cta-media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.hp__cta-media .hp__fill {
+  filter: saturate(0.6) brightness(0.45);
+}
+.hp__cta-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60% 70% at 50% 50%, rgb(160 18 18 / 0.35), transparent 70%),
+    linear-gradient(0deg, var(--ink), transparent 30%, transparent 70%, var(--ink));
+}
+.hp__cta-ridge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18%;
+  width: 100%;
+  height: 90px;
+  color: var(--red-hot);
+  opacity: 0.6;
+}
+.hp__cta-inner {
+  display: grid;
+  justify-items: center;
+}
+.hp__cta-title {
+  margin-top: 1.25rem;
+  font-size: clamp(2.8rem, 1.3rem + 5.4vw, 6.75rem);
+}
+.hp__cta-text {
+  max-width: 44ch;
+  margin: 1.5rem auto 2rem;
+  color: var(--text-2);
+  font-size: clamp(1rem, 0.92rem + 0.35vw, 1.2rem);
+}
+.hp__cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+@media (max-width: 1100px) {
+  .hp__artists {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .hp__xp {
+    grid-template-columns: 1fr;
+  }
+  .hp__xp-card,
+  .hp__xp-card:nth-child(2) {
+    aspect-ratio: 16 / 11;
+  }
+}
+
+/* Tickets section without a photo (inner pages): red glow over the animated backdrop */
+.hp--cta-plain .hp__cta-shade {
+  background:
+    radial-gradient(70% 80% at 50% 50%, rgb(160 18 18 / 0.32), transparent 70%),
+    linear-gradient(0deg, rgb(10 10 10 / 0.6), transparent 40%, transparent 60%, rgb(10 10 10 / 0.6));
+}
+
+/* ——— About preview (Home) ——— */
+.hp__about {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+.hp__about-copy {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+}
+.hp__about-points {
+  display: grid;
+  gap: 0.75rem;
+  width: 100%;
+  margin: 0.25rem 0 0.75rem;
+  list-style: none;
+}
+.hp__about-points li {
+  display: grid;
+  grid-template-columns: minmax(150px, auto) 1fr;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-2);
+}
+.hp__about-points strong {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--text);
+}
+.hp__about-faces {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 0.9;
+}
+.hp__about-face {
+  position: absolute;
+  width: 50%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  box-shadow: 0 30px 60px -25px rgb(0 0 0 / 0.9);
+  transition: transform 0.6s var(--ease-out);
+}
+.hp__about-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hp__about-face--1 { left: 0; top: 10%; transform: rotate(-6deg); }
+.hp__about-face--2 { left: 25%; top: 0; z-index: 2; }
+.hp__about-face--3 { right: 0; top: 14%; transform: rotate(6deg); }
+.hp__about-faces:hover .hp__about-face--1 { transform: rotate(-9deg) translateX(-10px); }
+.hp__about-faces:hover .hp__about-face--3 { transform: rotate(9deg) translateX(10px); }
+
+/* ——— Contact preview (Home) ——— */
+.hp__contact {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+.hp__contact-card {
+  position: relative;
+  display: grid;
+  gap: 0.6rem;
+  padding: clamp(1.4rem, 2.4vw, 2rem);
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.02));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: border-color 0.4s ease, transform 0.5s var(--ease-out);
+}
+.hp__contact-card:hover {
+  border-color: rgb(255 255 255 / 0.24);
+  transform: translateY(-4px);
+}
+.hp__contact-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 0.4rem;
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--text);
+}
+.hp__contact-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.hp__contact-value {
+  font-size: clamp(1.3rem, 1rem + 1vw, 1.8rem);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 900px) {
+  .hp__about { grid-template-columns: 1fr; }
+  .hp__about-faces { max-width: 440px; justify-self: center; }
+  .hp__contact { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .hp__about-points li { grid-template-columns: 1fr; gap: 0.2rem; }
+}

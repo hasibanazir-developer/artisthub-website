@@ -1,0 +1,54 @@
+/*
+ * ArtistHub design tokens
+ * 60-30-10 colour rule:
+ *   60%  --ink         deep black (page backgrounds)
+ *   30%  --charcoal*   + --text   (secondary surfaces, type)
+ *   10%  --red         brand red (buttons, highlights, interaction only)
+ */
+:root {
+  /* 60 — base */
+  --ink: #0a0a0a;
+  --ink-deep: #050505;
+
+  /* 30 — secondary surfaces & type */
+  --charcoal: #141416;
+  --charcoal-2: #1c1c1f;
+  --line: #2a2a2e;
+  --text: #ffffff;
+  --text-2: #a8a8ad;
+  --text-3: #6e6e74;
+
+  /* 10 — brand red (sampled from the ArtistHub brand artwork) */
+  --red: #a01212;
+  --red-hot: #c41a1a;
+  --red-ink: #5e0a0a;
+  --red-glow: rgb(196 26 26 / 0.45);
+
+  /* Type */
+  --font-display: 'Saira', system-ui, sans-serif;
+  --font-accent: 'Saira', system-ui, sans-serif;
+  --font-body: 'Saira', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --fs-body: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);
+  --fs-small: 0.8125rem;
+  --fs-eyebrow: 0.75rem;
+  --fs-h2: clamp(2.4rem, 1.3rem + 4.2vw, 5.6rem);
+  --fs-mega: clamp(4.5rem, 1rem + 14vw, 15rem);
+
+  /* Space & layout */
+  --gutter: clamp(1rem, 0.4rem + 2.6vw, 3rem);
+  --section-y: clamp(3rem, 1.6rem + 4vw, 5.5rem);
+  --max: 1440px;
+  --nav-h: 76px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur: 0.6s;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --nav-h: 64px;
+  }
+}

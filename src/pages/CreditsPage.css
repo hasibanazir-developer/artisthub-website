@@ -1,0 +1,44 @@
+.cr {
+  padding-block: var(--section-y);
+  background: var(--ink);
+}
+.cr__h2 {
+  margin: 2.5rem 0 1rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2.2rem);
+}
+.cr__h2:first-child {
+  margin-top: 0;
+}
+.cr__list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 0 2rem;
+}
+.cr__list li {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.875rem;
+}
+.cr__list a,
+.cr__list strong {
+  color: var(--text);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.cr__list a:hover {
+  color: var(--red-hot);
+}
+.cr__list span {
+  color: var(--text-3);
+  font-size: 0.8125rem;
+}
+.cr__note {
+  margin-top: 2rem;
+  font-size: 0.8125rem;
+  color: var(--text-3);
+}
